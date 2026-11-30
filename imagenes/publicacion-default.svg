@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Portada genérica ScientiaLab">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eef4ee"/><stop offset="1" stop-color="#dce9df"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#245b46" stroke-opacity=".07"/></pattern></defs>
+<rect width="800" height="460" fill="url(#bg)"/><rect width="800" height="460" fill="url(#grid)"/>
+<g fill="none" stroke="#245b46" stroke-opacity=".12" stroke-width="2"><circle cx="740" cy="30" r="155"/><circle cx="740" cy="30" r="115"/><circle cx="740" cy="30" r="75"/><path d="M0 388 Q115 290 230 388 T460 388 T690 388 T920 388"/></g>
+<g transform="translate(354 72)"><rect width="92" height="122" rx="11" fill="#245b46"/><path d="M62 0v30h30" fill="#8bb59b"/><path d="M19 43h54M19 59h54M19 75h32" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M19 105l14-14 12 7 23-19" fill="none" stroke="#a8d7b5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="400" y="252" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#174b39" text-anchor="middle">scientialab.</text>
+<text x="400" y="291" font-family="Arial, sans-serif" font-size="22" letter-spacing="2" fill="#245b46" text-anchor="middle">PUBLICACIÓN CIENTÍFICA</text>
+<text x="400" y="324" font-family="Arial, sans-serif" font-size="17" fill="#536e60" text-anchor="middle">Investigación · Conocimiento · Divulgación</text>
+<rect x="285" y="354" width="230" height="3" rx="1.5" fill="#6b9e83"/>
+</svg>
