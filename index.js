@@ -10,7 +10,8 @@ const papers = [
     anio: 2026,
     categoria: "Ecología funcional",
     descripcion: "Diferenciación de rasgos funcionales de especies leñosas andinas a través de gradientes climáticos bajo la influencia del Pacífico y la Amazonía en el sur del Ecuador.",
-    imagen: "https://media.springernature.com/m312/springer-static/image/art%3A10.1007%2Fs12224-026-09491-6/MediaObjects/12224_2026_9491_Fig1_HTML.png",
+    imagen: "imagenes/f1.png",
+    imagenExterna: "https://media.springernature.com/m312/springer-static/image/art%3A10.1007%2Fs12224-026-09491-6/MediaObjects/12224_2026_9491_Fig1_HTML.png",
     doi: "https://doi.org/10.1007/s12224-026-09491-6",
     pdf: ""
 },
@@ -21,7 +22,8 @@ const papers = [
     anio: 2026,
     categoria: "Geomática",
     descripcion: "Comparación de la eficiencia operativa y comprensión del análisis espacial ráster mediante R y QGIS en estudiantes de ingeniería agronómica.",
-    imagen: "",
+    imagen: "imagenes/f2.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.29076/issn.2528-7737vol19iss52.2026pp72-83p",
     pdf: "https://ojs.unemi.edu.ec/index.php/cienciaunemi/article/view/2762/2401"
 },
@@ -32,7 +34,8 @@ const papers = [
     anio: 2026,
     categoria: "Ciencias ambientales",
     descripcion: "Evaluación espacial de la relación entre el uso agrícola de nitrógeno, fósforo y potasio y la eutrofización costera en América Latina y el Caribe.",
-    imagen: "",
+    imagen: "imagenes/f3.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.28940/terralatinoamericana.v44i.2570",
     pdf: ""
 },
@@ -43,7 +46,8 @@ const papers = [
     anio: 2026,
     categoria: "Biodiversidad",
     descripcion: "Caracterización de la diversidad de escarabajos Curculionidae asociados al dosel forestal a lo largo de un gradiente altitudinal.",
-    imagen: "https://media.springernature.com/m312/springer-static/image/art%3A10.1007%2Fs13744-026-01413-7/MediaObjects/13744_2026_1413_Fig1_HTML.jpg",
+    imagen: "imagenes/f4.png",
+    imagenExterna: "https://media.springernature.com/m312/springer-static/image/art%3A10.1007%2Fs13744-026-01413-7/MediaObjects/13744_2026_1413_Fig1_HTML.jpg",
     doi: "https://doi.org/10.1007/s13744-026-01413-7",
     pdf: ""
 },
@@ -54,7 +58,8 @@ const papers = [
     anio: 2026,
     categoria: "Sensores remotos",
     descripcion: "Evaluación del impacto de las heladas sobre el maíz nativo Zhima mediante imágenes obtenidas con drones, índices de vegetación NDVI y modelos lineales mixtos.",
-    imagen: "",
+    imagen: "imagenes/f5.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.21203/rs.3.rs-10412354/v1",
     pdf: ""
 },
@@ -65,7 +70,8 @@ const papers = [
     anio: 2026,
     categoria: "Agricultura de precisión",
     descripcion: "Estimación de biomasa forrajera mediante imágenes aéreas capturadas con drones y reconstrucciones tridimensionales de la vegetación.",
-    imagen: "",
+    imagen: "imagenes/f6.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.17268/sci.agropecu.2026.024",
     pdf: "https://revistas.unitru.edu.pe/index.php/scientiaagrop/en/article/download/6774/7255"
 },
@@ -76,7 +82,8 @@ const papers = [
     anio: 2025,
     categoria: "Ecología funcional",
     descripcion: "Análisis de la variación espacial de los rasgos morfométricos estomáticos de especies andinas y su relación con las condiciones ambientales.",
-    imagen: "https://iforest.sisef.org/papers/2025/Macancela-Herrera_4689%40image002.jpg",
+    imagen: "imagenes/f7.png",
+    imagenExterna: "https://iforest.sisef.org/papers/2025/Macancela-Herrera_4689%40image002.jpg",
     doi: "https://doi.org/10.3832/ifor4689-018",
     pdf: ""
 },
@@ -87,7 +94,8 @@ const papers = [
     anio: 2025,
     categoria: "Restauración ecológica",
     descripcion: "Evaluación de la morfología, dormancia y tratamientos pregerminativos de especies forestales nativas para su propagación en proyectos de restauración.",
-    imagen: "",
+    imagen: "imagenes/f8.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.4067/S0717-92002025000300273",
     pdf: "https://www.scielo.cl/pdf/bosque/v46n3/0717-9200-bosque-46-03-273.pdf"
 },
@@ -98,7 +106,8 @@ const papers = [
     anio: 2025,
     categoria: "Ecología funcional",
     descripcion: "Validación de un procedimiento empírico para determinar la densidad de madera de especies altoandinas, un rasgo relevante para estudios de biomasa y almacenamiento de carbono.",
-    imagen: "",
+    imagen: "imagenes/f9.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.18272/aci.3775",
     pdf: "https://revistas.usfq.edu.ec/index.php/avances/article/download/3775/4628/38040"
 },
@@ -109,7 +118,8 @@ const papers = [
     anio: 2025,
     categoria: "Restauración ecológica",
     descripcion: "Evaluación experimental del efecto de la remoción de acículas de pino sobre el establecimiento y supervivencia de Oreocallis grandiflora.",
-    imagen: "",
+    imagen: "imagenes/f10.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.18537/mskn.16.01.10",
     pdf: "https://publicaciones.ucuenca.edu.ec/ojs/index.php/maskana/article/download/5793/5370?inline=1"
 },
@@ -120,7 +130,8 @@ const papers = [
     anio: 2025,
     categoria: "Agrobiodiversidad",
     descripcion: "Evaluación de los bancos comunitarios de semillas y su contribución a la conservación de los recursos fitogenéticos y la agrobiodiversidad en Azuay.",
-    imagen: "",
+    imagen: "imagenes/f11.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.18004/investig.agrar.2025.e2701801",
     pdf: "https://scielo.iics.una.py/pdf/ia/v27n1/2305-0683-ia-27-01-e2701801.pdf"
 },
@@ -131,7 +142,8 @@ const papers = [
     anio: 2023,
     categoria: "Ciencias agropecuarias",
     descripcion: "Evaluación fisicoquímica y microbiológica de muestras de leche cruda de centros de acopio de Cañar y comparación con normativas latinoamericanas.",
-    imagen: "",
+    imagen: "imagenes/f12.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.52973/rcfcv-e33183",
     pdf: "https://rest-dspace.ucuenca.edu.ec/server/api/core/bitstreams/6729b295-0083-446e-9ab0-1f315544918d/content"
 },
@@ -142,7 +154,8 @@ const papers = [
     anio: 2022,
     categoria: "Tecnología agrícola",
     descripcion: "Desarrollo de una estación meteorológica inteligente con hardware y software de código abierto para el control del riego y la mitigación de heladas.",
-    imagen: "",
+    imagen: "imagenes/f13.png",
+    imagenExterna: "",
     doi: "https://doi.org/10.37815/rte.v34n3.948",
     pdf: "https://rte.espol.edu.ec/index.php/tecnologica/es/article/download/948/639"
 },
@@ -153,7 +166,8 @@ const papers = [
     anio: 2018,
     categoria: "Geomática",
     descripcion: "Aplicación de sistemas de información geográfica y análisis multicriterio para identificar localizaciones potenciales para un observatorio astronómico en Ecuador.",
-    imagen: "",
+    imagen: "imagenes/f14.png",
+    imagenExterna: "",
     doi: "https://www.researchgate.net/publication/394248479",
     pdf: ""
 }
@@ -303,18 +317,21 @@ function cargarImagen(img, caption, p) {
             caption.textContent = "Figura no disponible · " + p.revista;
         }
     };
-    const url = urlSegura(p.imagen);
-    if (url) {
-        img.onerror = () => {
+    const candidates = [p.imagen, p.imagenExterna].map(urlSegura).filter(Boolean);
+    function nextImage() {
+        if (imageTokens.get(img) !== token) return;
+        const url = candidates.shift();
+        if (!url) {
             img.onerror = null;
             img.src = portada(p);
             usePdf();
-        };
+            return;
+        }
+        img.onerror = nextImage;
         caption.textContent = "Figura del artículo · " + p.revista;
         img.src = url;
-    } else {
-        usePdf();
     }
+    nextImage();
 }
 
 // ==============================================
