@@ -23,7 +23,7 @@ const papers = [
     descripcion: "Comparación de la eficiencia operativa y comprensión del análisis espacial ráster mediante R y QGIS en estudiantes de ingeniería agronómica.",
     imagen: "",
     doi: "https://doi.org/10.29076/issn.2528-7737vol19iss52.2026pp72-83p",
-    pdf: ""
+    pdf: "https://ojs.unemi.edu.ec/index.php/cienciaunemi/article/view/2762/2401"
 },
 {
     titulo: "Eutrofización Costera en América Latina y el Caribe: Influencia del Uso de Macronutrientes",
@@ -67,7 +67,7 @@ const papers = [
     descripcion: "Estimación de biomasa forrajera mediante imágenes aéreas capturadas con drones y reconstrucciones tridimensionales de la vegetación.",
     imagen: "",
     doi: "https://doi.org/10.17268/sci.agropecu.2026.024",
-    pdf: ""
+    pdf: "https://revistas.unitru.edu.pe/index.php/scientiaagrop/en/article/download/6774/7255"
 },
 {
     titulo: "Stomatal morphometry of Andean species and their relationship with spatial variation",
@@ -89,7 +89,7 @@ const papers = [
     descripcion: "Evaluación de la morfología, dormancia y tratamientos pregerminativos de especies forestales nativas para su propagación en proyectos de restauración.",
     imagen: "",
     doi: "https://doi.org/10.4067/S0717-92002025000300273",
-    pdf: ""
+    pdf: "https://www.scielo.cl/pdf/bosque/v46n3/0717-9200-bosque-46-03-273.pdf"
 },
 {
     titulo: "Validación del método empírico para la obtención de densidad de madera de especies altoandinas",
@@ -100,7 +100,7 @@ const papers = [
     descripcion: "Validación de un procedimiento empírico para determinar la densidad de madera de especies altoandinas, un rasgo relevante para estudios de biomasa y almacenamiento de carbono.",
     imagen: "",
     doi: "https://doi.org/10.18272/aci.3775",
-    pdf: ""
+    pdf: "https://revistas.usfq.edu.ec/index.php/avances/article/download/3775/4628/38040"
 },
 {
     titulo: "La remoción de acículas favorece la supervivencia de Oreocallis grandiflora en plantaciones de Pinus al sur del Ecuador",
@@ -111,7 +111,7 @@ const papers = [
     descripcion: "Evaluación experimental del efecto de la remoción de acículas de pino sobre el establecimiento y supervivencia de Oreocallis grandiflora.",
     imagen: "",
     doi: "https://doi.org/10.18537/mskn.16.01.10",
-    pdf: ""
+    pdf: "https://publicaciones.ucuenca.edu.ec/ojs/index.php/maskana/article/download/5793/5370?inline=1"
 },
 {
     titulo: "Funcionalidad de bancos comunitarios de semillas. Estudio de caso: APA Azuay",
@@ -122,7 +122,7 @@ const papers = [
     descripcion: "Evaluación de los bancos comunitarios de semillas y su contribución a la conservación de los recursos fitogenéticos y la agrobiodiversidad en Azuay.",
     imagen: "",
     doi: "https://doi.org/10.18004/investig.agrar.2025.e2701801",
-    pdf: ""
+    pdf: "https://scielo.iics.una.py/pdf/ia/v27n1/2305-0683-ia-27-01-e2701801.pdf"
 },
 {
     titulo: "Calidad–inocuidad de la leche cruda de vaca que ingresa a centros de acopio de la provincia Cañar–Ecuador, en el contexto de las normativas Latinoamericanas",
@@ -133,7 +133,7 @@ const papers = [
     descripcion: "Evaluación fisicoquímica y microbiológica de muestras de leche cruda de centros de acopio de Cañar y comparación con normativas latinoamericanas.",
     imagen: "",
     doi: "https://doi.org/10.52973/rcfcv-e33183",
-    pdf: ""
+    pdf: "https://rest-dspace.ucuenca.edu.ec/server/api/core/bitstreams/6729b295-0083-446e-9ab0-1f315544918d/content"
 },
 {
     titulo: "Estación meteorológica inteligente para control de riego y mitigación de heladas",
@@ -144,7 +144,7 @@ const papers = [
     descripcion: "Desarrollo de una estación meteorológica inteligente con hardware y software de código abierto para el control del riego y la mitigación de heladas.",
     imagen: "",
     doi: "https://doi.org/10.37815/rte.v34n3.948",
-    pdf: ""
+    pdf: "https://rte.espol.edu.ec/index.php/tecnologica/es/article/download/948/639"
 },
 {
     titulo: "Análisis multicriterio para la ubicación de un potencial observatorio astronómico en el Ecuador",
@@ -237,22 +237,83 @@ function portada(p) {
 // CARGAR IMAGENES EXTERNAS
 // ==============================================
 
+
+const previewPromises = new Map();
+const imageTokens = new WeakMap();
+let pdfModule;
+let previewQueue = Promise.resolve();
+
+async function renderOriginalPage(p) {
+    let task, timer;
+    try {
+        const pdfUrl = await buscarPDF(p);
+        if (!pdfUrl) return null;
+        const base = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+        if (!pdfModule) pdfModule = import(base + "pdf.min.mjs").catch(e => { pdfModule = null; throw e; });
+        const lib = await pdfModule;
+        lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
+        task = lib.getDocument({url: pdfUrl, isEvalSupported: false});
+        timer = setTimeout(() => task.destroy().catch(() => {}), 15000);
+        const doc = await task.promise;
+        let chosen = null;
+        // Prefer a page with an actual figure caption, then use the first page.
+        for (let i = 1; i <= Math.min(doc.numPages, 8); i++) {
+            const page = await doc.getPage(i);
+            const text = (await page.getTextContent()).items.map(x => x.str || "").join(" ");
+            if (/\b(?:figura|figure|fig\.)\s*1\s*[.:(]/i.test(text)) { chosen = page; break; }
+        }
+        if (!chosen) chosen = await doc.getPage(1);
+        const baseView = chosen.getViewport({scale: 1});
+        const viewport = chosen.getViewport({scale: Math.min(2, 900 / baseView.width)});
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        await chosen.render({canvasContext: canvas.getContext("2d"), viewport}).promise;
+        return {src: canvas.toDataURL("image/jpeg", .88), page: chosen.pageNumber};
+    } catch(e) { return null; }
+    finally {
+        clearTimeout(timer);
+        if(task) { try { await task.destroy(); } catch(e) {} }
+    }
+}
+function originalPreview(p) {
+    if (!previewPromises.has(p.doi)) {
+        const job = previewQueue.then(() => renderOriginalPage(p));
+        previewQueue = job.catch(() => null);
+        previewPromises.set(p.doi, job);
+    }
+    return previewPromises.get(p.doi);
+}
 function cargarImagen(img, caption, p) {
+    const token = {};
+    imageTokens.set(img, token);
     img.onerror = null;
     img.src = portada(p);
     caption.textContent = "Portada bibliográfica alternativa";
-
+    const usePdf = async () => {
+        if (imageTokens.get(img) !== token) return;
+        caption.textContent = "Buscando vista previa del artículo...";
+        const result = await originalPreview(p);
+        if (imageTokens.get(img) !== token) return;
+        if (result) {
+            img.src = result.src;
+            caption.textContent = "Página " + result.page + " del PDF original · " + p.revista;
+        } else {
+            img.src = portada(p);
+            caption.textContent = "Figura no disponible · " + p.revista;
+        }
+    };
     const url = urlSegura(p.imagen);
-
     if (url) {
-        img.onerror = function() {
+        img.onerror = () => {
             img.onerror = null;
             img.src = portada(p);
-            caption.textContent = "Figura externa no disponible";
+            usePdf();
         };
-
         caption.textContent = "Figura del artículo · " + p.revista;
         img.src = url;
+    } else {
+        usePdf();
     }
 }
 
