@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="ScientiaLab: divulgación de la investigación científica en Ecuador."><title>ScientiaLab | Ciencia en Ecuador</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header><nav><a class="brand" href="#inicio">scientia<span>lab</span>.</a><div class="navlinks"><a href="#inicio">Inicio</a><a href="#publicaciones">Publicaciones</a><a href="#nosotros">Acerca de</a></div></nav></header>
+<section class="hero" id="inicio"><div class="wrap"><div class="eyebrow">Investigación · Conocimiento · Divulgación</div><h1>scientialab.</h1><p><strong>Ciencia en Ecuador.</strong> Un espacio para descubrir investigaciones, explorar resultados y acercar el conocimiento científico a la sociedad.</p><a href="#publicaciones">Explorar publicaciones ↓</a></div></section>
+<main class="wrap" id="publicaciones"><div class="sectiontop"><div><h2>Publicaciones científicas</h2><p class="muted">Explora investigaciones por tema o palabra clave.</p></div><span id="count" class="muted" aria-live="polite"></span></div><div class="filters"><input id="search" type="search" placeholder="Buscar título, autor o tema…" aria-label="Buscar publicaciones"><select id="category" aria-label="Área de investigación"><option value="">Todas las áreas</option></select></div><div id="papers" class="grid"></div><section class="about" id="nosotros"><div class="tag">Acerca del proyecto</div><h2>Ciencia para todos</h2><p>ScientiaLab es un espacio de divulgación dedicado a compartir investigaciones científicas y facilitar el acceso a sus fuentes originales, con énfasis en la ciencia desarrollada en Ecuador.</p></section></main>
+<footer>© <span id="year"></span> ScientiaLab · Ciencia en Ecuador</footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modalhead"><div><div class="tag">Vista previa de la publicación</div><h2 id="modalTitle"></h2></div><button id="close" aria-label="Cerrar vista previa">✕</button></div><p id="modalMeta" class="meta"></p><div id="modalContent"></div><p id="modalDesc"></p><div id="modalLinks" class="actions"></div></dialog>
+<script src="index.js" defer></script></body></html>
