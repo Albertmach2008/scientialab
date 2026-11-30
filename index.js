@@ -1,16 +1,172 @@
-// EDITA SOLO ESTA LISTA PARA AÑADIR TUS PUBLICACIONES.
-// Los tres registros son ejemplos de diseño, no artículos publicados.
+// EDITAR SOLO LA LISTA
+
 const papers = [
- {titulo:"Diversidad vegetal y restauración de ecosistemas andinos", autores:"Autores del artículo", revista:"Nombre de la revista", anio:2026, categoria:"Ecología", descripcion:"Ejemplo de ficha para presentar una investigación sobre composición vegetal, biodiversidad y restauración ecológica.", imagen:"", doi:"", pdf:"", ejemplo:true},
- {titulo:"Agricultura de precisión mediante drones", autores:"Autores del artículo", revista:"Nombre de la revista", anio:2026, categoria:"Agronomía", descripcion:"Ejemplo de ficha sobre el uso de imágenes multiespectrales para evaluar la condición de los cultivos.", imagen:"", doi:"", pdf:"", ejemplo:true},
- {titulo:"Cambio climático y distribución de especies", autores:"Autores del artículo", revista:"Nombre de la revista", anio:2026, categoria:"Cambio climático", descripcion:"Ejemplo de ficha para investigaciones que utilizan modelos espaciales y escenarios climáticos futuros.", imagen:"", doi:"", pdf:"", ejemplo:true}
+    {
+        titulo: "Functional trait differentiation of Andean woody species across Amazon–Pacific climatic gradients in southern Ecuador",
+        autores: "Macancela-Herrera, D. A., Andrade, P. E., Ortega, B., et al.",
+        revista: "Folia Geobotanica",
+        anio: 2026,
+        categoria: "Ecología funcional",
+        descripcion: "Diferenciación de rasgos funcionales de especies leñosas andinas a través de gradientes climáticos bajo la influencia del Pacífico y la Amazonía en el sur del Ecuador.",
+        imagen: "imagenes/paper01.jpg",
+        doi: "https://www.researchgate.net/publication/418407125",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "R or QGIS? A Case Study on Raster Analysis Efficiency in Agricultural Engineering Education",
+        autores: "Macancela-Herrera, D. A., Lupercio, L., López-Espinoza, M. D. y Tacuri-Espinoza, E.",
+        revista: "Ciencia Unemi",
+        anio: 2026,
+        categoria: "Geomática",
+        descripcion: "Comparación de R y QGIS en la enseñanza del análisis espacial ráster. El estudio evaluó la eficiencia operativa y la comprensión de los procedimientos en 52 estudiantes de ingeniería agronómica.",
+        imagen: "imagenes/paper02.jpg",
+        doi: "https://doi.org/10.29076/issn.2528-7737vol19iss52.2026pp72-83p",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Eutrofización Costera en América Latina y el Caribe: Influencia del Uso de Macronutrientes",
+        autores: "Guanuche-Caiminagua, S. E., Granja-Guerra, E., Macancela-Herrera, D. A., Amon-Togra, H. L. y Tenesaca-Campos, A. G.",
+        revista: "Terra Latinoamericana",
+        anio: 2026,
+        categoria: "Ciencias ambientales",
+        descripcion: "Evaluación espacial de la relación entre el uso de nitrógeno, fósforo y potasio en cultivos agrícolas y los niveles de eutrofización costera en América Latina y el Caribe.",
+        imagen: "imagenes/paper03.jpg",
+        doi: "https://doi.org/10.28940/terralatinoamericana.v44i.2570",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Canopy Weevil Diversity Across an Elevational Gradient in a Southern Ecuadorian Tropical Montane Forest",
+        autores: "Andrade, P. E., Bonilla-Chumbi, S. S., Macancela-Herrera, D. A. y De la Cadena, G.",
+        revista: "Neotropical Entomology",
+        anio: 2026,
+        categoria: "Biodiversidad",
+        descripcion: "Caracterización de la diversidad de escarabajos Curculionidae asociados al dosel forestal a lo largo de un gradiente altitudinal en un bosque montano tropical del sur del Ecuador.",
+        imagen: "imagenes/paper04.jpg",
+        doi: "https://www.researchgate.net/publication/410691670",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "UAV-based NDVI assessment of frost impacts on native maize in the Ecuadorian Andes",
+        autores: "Macancela-Herrera, A., Guanuchi-Armijos, E., Tacuri-Espinoza, E., López-Espinoza, M. y Lupercio-Novillo, L.",
+        revista: "Research Square — Preprint",
+        anio: 2026,
+        categoria: "Sensores remotos",
+        descripcion: "Monitoreo del impacto de las heladas sobre el maíz nativo Zhima mediante imágenes obtenidas con drones, índices de vegetación NDVI y modelos lineales mixtos.",
+        imagen: "imagenes/paper05.jpg",
+        doi: "https://doi.org/10.21203/rs.3.rs-10412354/v1",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Sustainable livestock farming: Estimating forage biomass with RPAS and 3D modeling",
+        autores: "Tacuri-Espinoza, E., López-Espinoza, M. D., Macancela-Herrera, D. A. y Lupercio, L.",
+        revista: "Scientia Agropecuaria",
+        anio: 2026,
+        categoria: "Agricultura de precisión",
+        descripcion: "Estimación de biomasa forrajera mediante imágenes aéreas capturadas con drones y reconstrucciones tridimensionales de la vegetación, orientada al manejo sostenible de sistemas ganaderos.",
+        imagen: "imagenes/paper06.jpg",
+        doi: "https://www.researchgate.net/publication/401547666",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Stomatal morphometry of Andean species and their relationship with spatial variation",
+        autores: "Macancela-Herrera, D. A. y Smith, R. G.",
+        revista: "iForest - Biogeosciences and Forestry",
+        anio: 2025,
+        categoria: "Ecología funcional",
+        descripcion: "Análisis de la variación espacial de los rasgos morfométricos estomáticos de especies andinas y su relación con las condiciones ambientales.",
+        imagen: "imagenes/paper07.jpg",
+        doi: "https://www.researchgate.net/publication/397216487",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Morphology, dormancy and pre-germination treatments for three native forest species in southern Ecuador",
+        autores: "Sarmiento, D., Macancela-Herrera, A., Piña, G., Monteros-Altamirano, A., Palomeque, X. y Villena-Ochoa, P.",
+        revista: "Bosque",
+        anio: 2025,
+        categoria: "Restauración ecológica",
+        descripcion: "Evaluación de la morfología, dormancia y tratamientos pregerminativos de Podocarpus sprucei, Clusia sp. y Viburnum triphyllum para su propagación en proyectos de restauración.",
+        imagen: "imagenes/paper08.jpg",
+        doi: "https://doi.org/10.4067/S0717-92002025000300273",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Validación del método empírico para la obtención de densidad de madera de especies altoandinas",
+        autores: "Macancela-Herrera, D. A., Astudillo, P. X. y Ortega-Pillajo, B.",
+        revista: "ACI Avances en Ciencias e Ingenierías",
+        anio: 2025,
+        categoria: "Ecología funcional",
+        descripcion: "Validación de un procedimiento empírico para determinar la densidad de madera de especies altoandinas, un rasgo relevante para los estudios de biomasa y almacenamiento de carbono.",
+        imagen: "imagenes/paper09.jpg",
+        doi: "https://www.researchgate.net/publication/396776222",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "La remoción de acículas favorece la supervivencia de Oreocallis grandiflora en plantaciones de Pinus al sur del Ecuador",
+        autores: "Moscoso, V., Macancela-Herrera, D. A. y Crespo-Ampudia, A.",
+        revista: "MASKANA",
+        anio: 2025,
+        categoria: "Restauración ecológica",
+        descripcion: "Evaluación experimental de la remoción de acículas de pino y sus efectos sobre el establecimiento y supervivencia de Oreocallis grandiflora en plantaciones forestales.",
+        imagen: "imagenes/paper10.jpg",
+        doi: "https://www.researchgate.net/publication/393399020",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Funcionalidad de bancos comunitarios de semillas. Estudio de caso: APA Azuay",
+        autores: "Méndez-Barreto, K., Macancela-Herrera, D. A. y Escalona-Aguilar, M. A.",
+        revista: "Investigación Agraria",
+        anio: 2025,
+        categoria: "Agrobiodiversidad",
+        descripcion: "Estudio de los bancos comunitarios de semillas y su funcionamiento en la conservación de recursos fitogenéticos y la agrobiodiversidad en Azuay.",
+        imagen: "imagenes/paper11.jpg",
+        doi: "https://www.researchgate.net/publication/392697760",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Calidad–inocuidad de la leche cruda de vaca que ingresa a centros de acopio de la provincia Cañar–Ecuador, en el contexto de las normativas Latinoamericanas",
+        autores: "Bustamante, J., Vintimilla, A., Andrade, O., et al.",
+        revista: "Revista Científica de la Facultad de Ciencias Veterinarias",
+        anio: 2023,
+        categoria: "Ciencias agropecuarias",
+        descripcion: "Evaluación fisicoquímica y microbiológica de 203 muestras de leche cruda procedentes de centros de acopio de Cañar y comparación con normativas de diferentes países latinoamericanos.",
+        imagen: "imagenes/paper12.jpg",
+        doi: "https://doi.org/10.52973/rcfcv-e33183",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Estación meteorológica inteligente para control de riego y mitigación de heladas",
+        autores: "Lupercio-Novillo, G., Macancela-Herrera, D. A., Tacuri-Espinoza, E. y Lupercio, L.",
+        revista: "Revista Tecnológica - ESPOL",
+        anio: 2022,
+        categoria: "Tecnología agrícola",
+        descripcion: "Desarrollo de una estación meteorológica inteligente orientada a la gestión del riego agrícola y la mitigación de los efectos de las heladas.",
+        imagen: "imagenes/paper13.jpg",
+        doi: "https://www.researchgate.net/publication/365876710",
+        pdf: "",
+        ejemplo: false
+    },
+    {
+        titulo: "Análisis multicriterio para la ubicación de un potencial observatorio astronómico en el Ecuador",
+        autores: "Macancela-Herrera, D. A., Lupercio, L. y Tacuri-Espinoza, E.",
+        revista: "Trabajo de congreso",
+        anio: 2018,
+        categoria: "Geomática",
+        descripcion: "Aplicación del análisis multicriterio para identificar localizaciones potenciales para el establecimiento de un observatorio astronómico en Ecuador.",
+        imagen: "imagenes/paper14.jpg",
+        doi: "https://www.researchgate.net/publication/394248479",
+        pdf: "",
+        ejemplo: false
+    }
 ];
-const $=id=>document.getElementById(id);
-function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
-function safeUrl(url){if(!url)return '';try{const u=new URL(url,document.baseURI);return ['http:','https:','file:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function link(txt,url,cls='primary'){const a=node('a',cls,txt);a.href=safeUrl(url);a.target='_blank';a.rel='noopener noreferrer';return a;}
-function cover(p){const img=node('img','cover');img.alt='Ilustración o figura de '+p.titulo;img.loading='lazy';const colors={'Ecología':'#3b735e','Agronomía':'#9a8951','Cambio climático':'#47788a'};const c=colors[p.categoria]||'#3b735e';const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420"><rect width="800" height="420" fill="${c}"/><g fill="none" stroke="#fff" opacity=".28" stroke-width="2"><circle cx="600" cy="110" r="120"/><circle cx="600" cy="110" r="160"/><path d="M0 340 Q180 80 380 300 T800 230 M0 390 Q180 130 380 350 T800 280 M0 290 Q180 30 380 250 T800 180"/></g><g fill="#fff" opacity=".75"><circle cx="170" cy="200" r="7"/><circle cx="300" cy="130" r="7"/><circle cx="380" cy="270" r="7"/></g><path d="M170 200 L300 130 380 270" fill="none" stroke="#fff" opacity=".5"/></svg>`;const fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);img.onerror=()=>{img.onerror=null;img.src=fallback};img.src=safeUrl(p.imagen)||fallback;return img;}
-function preview(p){$('modalTitle').textContent=p.titulo;$('modalMeta').textContent=`${p.autores} · ${p.revista} · ${p.anio}`;$('modalDesc').textContent=p.descripcion;$('modalContent').replaceChildren();$('modalLinks').replaceChildren();if(safeUrl(p.pdf)){const frame=node('iframe');frame.title='PDF de la publicación';frame.src=safeUrl(p.pdf);$('modalContent').append(frame,node('p','notice','Si el PDF no se muestra, ábrelo en una pestaña nueva.'));$('modalLinks').append(link('Abrir PDF',p.pdf));}else{const img=cover(p);img.className='previewimg';$('modalContent').append(img,node('p','notice','Vista gráfica de la ficha. PDF no incorporado.'));}if(safeUrl(p.doi))$('modalLinks').append(link('Artículo original ↗',p.doi));$('modal').showModal();}
-function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-function render(){const q=norm($('search').value);const cat=$('category').value;const found=papers.filter(p=>(!cat||p.categoria===cat)&&norm([p.titulo,p.autores,p.revista,p.descripcion,p.categoria,p.anio].join(' ')).includes(q));$('count').textContent=found.length+' publicaciones';$('papers').replaceChildren();for(const p of found){const article=node('article','paper');const body=node('div','body');const actions=node('div','actions');const btn=node('button','secondary','Vista previa');btn.onclick=()=>preview(p);actions.append(btn);if(safeUrl(p.doi))actions.append(link('Leer artículo ↗',p.doi));body.append(node('div','tag',p.categoria+(p.ejemplo?' · Ejemplo':'')),node('h3','',p.titulo),node('div','meta',`${p.autores} · ${p.revista} · ${p.anio}`),node('p','desc',p.descripcion),actions);article.append(cover(p),body);$('papers').append(article);}if(!found.length)$('papers').append(node('p','muted','No se encontraron publicaciones.'));}
-for(const c of [...new Set(papers.map(p=>p.categoria))].sort()){const o=node('option','',c);o.value=c;$('category').append(o)}$('search').addEventListener('input',render);$('category').addEventListener('change',render);$('close').onclick=()=>$('modal').close();$('modal').addEventListener('close',()=>$('modalContent').replaceChildren());$('year').textContent=new Date().getFullYear();render();
