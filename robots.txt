@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://albertmach2008.github.io/scientialab/sitemap.xml
