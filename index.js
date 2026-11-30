@@ -243,8 +243,38 @@ function cover(p){
  if(p.credito?.includes('CC BY-NC')){const license=link('Licencia CC BY-NC 4.0','https://creativecommons.org/licenses/by-nc/4.0/','');license.style.fontSize='11px';wrap.append(license);}
  return wrap;
 }
-function preview(p){$('modalTitle').textContent=p.titulo;$('modalMeta').textContent=`${p.autores} · ${p.revista} · ${p.anio}`;$('modalDesc').textContent=p.descripcion;$('modalContent').replaceChildren();$('modalLinks').replaceChildren();if(safeUrl(p.pdf)){const frame=node('iframe');frame.title='PDF de la publicación';frame.src=safeUrl(p.pdf);$('modalContent').append(frame,node('p','notice','Si el PDF no se muestra, ábrelo en una pestaña nueva.'));$('modalLinks').append(link('Abrir PDF',p.pdf));}else{const figure=cover(p);figure.querySelector('img').className='previewimg';$('modalContent').append(figure,node('p','notice','Figura original o página de un PDF abierto, si está disponible. Fuente: artículo original.'));}if(safeUrl(p.doi))$('modalLinks').append(link('Artículo original ↗',p.doi));$('modal').showModal();}
-function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+
+function preview(p) {
+    $('modalTitle').textContent = p.titulo;
+    $('modalMeta').textContent = `${p.autores} · ${p.revista} · ${p.anio}`;
+    $('modalDesc').textContent = p.descripcion;
+    $('modalContent').replaceChildren();
+    $('modalLinks').replaceChildren();
+
+    if (safeUrl(p.pdf)) {
+        const frame = node('iframe');
+        frame.title = 'PDF de la publicación';
+        frame.src = safeUrl(p.pdf);
+        $('modalContent').append(frame);
+        $('modalLinks').append(link('Abrir PDF', p.pdf));
+    } else {
+        const figure = cover(p);
+        figure.querySelector('img').className = 'previewimg';
+        $('modalContent').append(figure);
+        $('modalContent').append(
+            node('p', 'notice', 'Figura original o PDF de acceso abierto, si está disponible.')
+        );
+    }
+
+    if (safeUrl(p.doi)) {
+        $('modalLinks').append(
+            link('Leer artículo original', p.doi)
+        );
+    }
+
+    $('modal').showModal();
+}
+
 function render(){const q=norm($('search').value);const cat=$('category').value;const found=papers.filter(p=>(!cat||p.categoria===cat)&&norm([p.titulo,p.autores,p.revista,p.descripcion,p.categoria,p.anio].join(' ')).includes(q));$('count').textContent=found.length+' publicaciones';$('papers').replaceChildren();for(const p of found){const article=node('article','paper');const body=node('div','body');const actions=node('div','actions');const btn=node('button','secondary','Vista previa');btn.onclick=()=>preview(p);actions.append(btn);if(safeUrl(p.doi))actions.append(link('Leer artículo ↗',p.doi));body.append(node('div','tag',p.categoria+(p.ejemplo?' · Ejemplo':'')),node('h3','',p.titulo),node('div','meta',`${p.autores} · ${p.revista} · ${p.anio}`),node('p','desc',p.descripcion),actions);article.append(cover(p),body);$('papers').append(article);}if(!found.length)$('papers').append(node('p','muted','No se encontraron publicaciones.'));}
 function init(){
 for(const c of [...new Set(papers.map(p=>p.categoria))].sort()){const o=node('option','',c);o.value=c;$('category').append(o)}$('search').addEventListener('input',render);$('category').addEventListener('change',render);$('close').onclick=()=>$('modal').close();$('modal').addEventListener('close',()=>$('modalContent').replaceChildren());$('year').textContent=new Date().getFullYear();render();
